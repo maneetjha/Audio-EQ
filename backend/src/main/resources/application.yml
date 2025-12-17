@@ -1,0 +1,40 @@
+server:
+  port: 8080
+  netty:
+    connection-timeout: 30000
+    idle-timeout: 60s
+
+spring:
+  application:
+    name: audio-eq-backend
+  websocket:
+    allowed-origins: "*"
+    buffer-size: 262144
+
+transcription:
+  provider: ${TRANSCRIPTION_PROVIDER:gemini}
+
+gemini:
+  api:
+    key: ${GEMINI_API_KEY:your-api-key-here}
+    base-url: https://generativelanguage.googleapis.com/v1beta
+    model: gemini-2.0-flash-lite
+    streaming:
+      enabled: true
+      chunk-size: 4096
+      timeout: 30000
+
+audio:
+  processing:
+    chunk-size: 4096
+    sample-rate: 16000
+    format: audio/webm
+    buffer-threshold: 8192
+
+logging:
+  level:
+    com.audioeq: DEBUG
+    org.springframework.web: INFO
+    reactor.netty: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"

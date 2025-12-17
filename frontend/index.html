@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio EQ - Real-Time Streaming</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1.6.1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Audio EQ Real-Time</h1>
+    </header>
+
+    <div class="main-content">
+        
+        <section class="visualization-panel">
+            <div class="canvas-container">
+                <canvas id="visualization"></canvas>
+            </div>
+            <button id="startButton">Initialize Microphone</button>
+        </section>
+
+        <section class="transcription-panel glass-card">
+            <h2>Real-Time Transcription</h2>
+            <div id="transcription-output"></div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
